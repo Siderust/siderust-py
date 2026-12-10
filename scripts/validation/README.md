@@ -31,3 +31,24 @@ The generator reads `vallado.txt` and overwrites `iau.txt` and
 uv run --python 3.12 --with sgp4==2.25 scripts/validation/generate_iau.py \
   --fixtures "$siderust/tests/fixtures/sgp4"
 ```
+
+## Satellite visibility
+
+Geometric AOS/LOS and maximum elevation of TLE-backed satellites above a
+ground station, via Skyfield 1.55 / sgp4 2.27. UT1 is forced equal to UTC and
+polar motion is zero, matching ``siderust::astro::eop::NullEop``. The generator
+writes the Rust fixture checked in under Siderust.
+
+```sh
+siderust=/path/to/siderust
+uv run --python 3.12 --with skyfield==1.55 --with sgp4==2.27 --with numpy \
+  scripts/validation/satellite_visibility_skyfield.py \
+  > "$siderust/tests/reference_data/satellite_visibility_skyfield.rs"
+```
+
+In Siderust, run:
+
+```sh
+cargo test --locked -p siderust --test satellite_visibility
+```
+
