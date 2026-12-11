@@ -1,0 +1,13 @@
+{
+  "fields": [
+    {
+      "path": "pyproject.toml",
+      "pattern": "^version\\s*=\\s*\"(?P<version>\\d+\\.\\d+\\.\\d+)\"$"
+    },
+    {
+      "path": "CITATION.cff",
+      "pattern": "^version:\\s*\"(?P<version>\\d+\\.\\d+\\.\\d+)\"$"
+    }
+  ],
+  "cargo_locks": []
+}
