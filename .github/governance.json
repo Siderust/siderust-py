@@ -1,0 +1,21 @@
+{
+  "changelog": "CHANGELOG.md",
+  "version_fields": [
+    {
+      "file": ".cz.toml",
+      "pattern": "^version[[:space:]]*="
+    },
+    {
+      "file": "CITATION.cff",
+      "pattern": "^version:"
+    },
+    {
+      "file": "Cargo.toml",
+      "pattern": "^version[[:space:]]*="
+    },
+    {
+      "file": "pyproject.toml",
+      "pattern": "^version[[:space:]]*="
+    }
+  ]
+}
