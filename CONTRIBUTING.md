@@ -12,3 +12,5 @@ cz bump --yes --check-consistency
 ```
 
 The hook synchronizes Python metadata, local Rust dependency/lockfile entries and any registered citation metadata to the version chosen by Commitizen. Review the release commit and run the existing release checks before publishing the local tag. If squash merging, recreate the tag on the validated merged commit using `cz version --project --tag`. Existing Maturin/PyPI validation and publication workflows remain in force. Pre-1.0 breaking changes use minor increments.
+
+Initialize the shared DevOps tooling with `git submodule update --init --recursive` before using Commitizen. Preserve the Conventional Commit PR title as the merge commit subject.
