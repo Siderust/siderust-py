@@ -264,7 +264,7 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: Siderust/DevOps/actions/publish-pypi@9c8f9ddfae481c666bcc047d8702f021b7f18228
+      - uses: Siderust/DevOps/actions/publish-pypi@7bd4e21048b66730fe06a80095dc379fe567df2c
 
 
   publish-crates:
@@ -298,9 +298,9 @@ jobs:
     needs: publish-pypi
     permissions:
       contents: write
-    uses: Siderust/DevOps/.github/workflows/publish-github-release.yml@9c8f9ddfae481c666bcc047d8702f021b7f18228
+    uses: Siderust/DevOps/.github/workflows/publish-github-release.yml@7bd4e21048b66730fe06a80095dc379fe567df2c
     with:
-      devops-ref: 9c8f9ddfae481c666bcc047d8702f021b7f18228
+      devops-ref: 7bd4e21048b66730fe06a80095dc379fe567df2c
       required-pypi-project: siderust
       release-tag: ${{ github.ref_name }}
       required-packages: siderust-py
